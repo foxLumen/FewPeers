@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-FewPeers is a **personal AI workspace for Mac**. Assistants such as Codex, Antigravity and Cursor can take on different roles in the same project, from research and drafting to independent review and execution.
+FewPeers is a **personal workspace for collaborating with multiple AI assistants**. Assistants such as Codex, Antigravity and Cursor can take on different roles in the same project, from research and drafting to independent review and execution.
 
 Several assistants can work from the same brief and source material in parallel. FewPeers displays their proposals side by side and keeps follow-up discussions separate. A reviewer can check a single draft against the sources or compare the assumptions behind competing proposals.
 
@@ -28,7 +28,9 @@ The handoff below combines the library venue with the craft exchange from the ga
 
 ## Getting started
 
-Version **0.3.0** is a source preview with a Chinese interface. After building the app as described below, select **体验协作示例** (Collaboration example) on the home screen. The offline example uses a different budget breakdown and includes two prepared proposals, a review and an editable handoff. It requires no account or model calls.
+**Current release** · Version 0.3.0 is a macOS source preview with a Chinese interface. Support for additional desktop platforms is planned.
+
+After building the app as described below, select **体验协作示例** (Collaboration example) on the home screen. The offline example uses a different budget breakdown and includes two prepared proposals, a review and an editable handoff. It requires no account or model calls.
 
 | Task | Steps |
 | --- | --- |
@@ -51,7 +53,7 @@ Each answer, review and handoff runs separately. Tool use can generate additiona
 
 ## Building on macOS
 
-The app targets macOS 13.3 or later and has been tested on Apple silicon. Building requires Xcode Command Line Tools, Go 1.25 or later, Node.js 22.18 or later and npm. Run the following commands in the source directory.
+This preview targets macOS 13.3 or later and has been tested on Apple silicon. Building requires Xcode Command Line Tools, Go 1.25 or later, Node.js 22.18 or later and npm. Run the following commands in the source directory.
 
 ```sh
 make app

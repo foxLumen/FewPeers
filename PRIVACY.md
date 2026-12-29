@@ -2,11 +2,11 @@
 
 [English overview](README.md) · [中文项目介绍](README.zh-CN.md)
 
-## What stays on your Mac
+## Local storage
 
-FewPeers keeps conversations, images, document drafts, file references, paths, tasks and usage in `~/Library/Application Support/FewPeers/workspace.sqlite`. The database has no additional application-level encryption. Model listings and reference prices use separate local storage. API keys can stay in memory or be saved to macOS Keychain. External clients manage their own credentials and history.
+The macOS preview stores conversations, images, document drafts, file references, paths, tasks and usage in `~/Library/Application Support/FewPeers/workspace.sqlite`. The database has no additional application-level encryption. Model listings and reference prices use separate local storage. API keys can stay in memory or be saved to macOS Keychain. External clients manage their own credentials and history.
 
-## What can leave your Mac
+## Data shared with services and clients
 
 - Live requests send the prompt and relevant context to the selected service or client. Account checks and model discovery can contact providers before you send a prompt.
 - Reviewers receive the question, materials, instructions and full candidate answers. A handoff starts a new conversation with the content you confirm. Inspect quoted text and attachments before sending.
@@ -17,7 +17,7 @@ For a public bug report, use a fresh example. Leave out account details, keys, l
 
 ## 本机保存什么
 
-FewPeers 将对话、图片、文档草稿、资料引用、路径、任务和用量保存在 `~/Library/Application Support/FewPeers/workspace.sqlite`。应用未对数据库额外加密。型号目录和参考单价使用独立的本地存储。API 密钥可暂存在内存中或保存到 macOS 钥匙串。外部客户端自行管理凭据和历史。
+macOS 预览版将对话、图片、文档草稿、资料引用、路径、任务和用量保存在 `~/Library/Application Support/FewPeers/workspace.sqlite`。应用未对数据库额外加密。型号目录和参考单价使用独立的本地存储。API 密钥可暂存在内存中或保存到 macOS 钥匙串。外部客户端自行管理凭据和历史。
 
 ## 哪些信息可能发送出去
 
