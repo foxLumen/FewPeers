@@ -2,54 +2,86 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-FewPeers is a **personal workspace for collaborating with multiple AI assistants**. Assistants such as Codex, Antigravity and Cursor can take on different roles in the same project, from research and drafting to independent review and execution.
+FewPeers is a **personal desktop workspace for multiple AI assistants**. It brings Codex, Antigravity, Cursor, Grok, Pi and a built-in assistant into one application, with **conversations, working folders and tasks** organized by project.
 
-Several assistants can work from the same brief and source material in parallel. FewPeers displays their proposals side by side and keeps follow-up discussions separate. A reviewer can check a single draft against the sources or compare the assumptions behind competing proposals.
+FewPeers displays independent answers side by side for review. Selected passages can be handed off to another assistant, and supported sessions from other apps can resume in the same workspace. Its built-in assistant can search project files, draft documents and save changes to the workspace with permission.
 
-A handoff starts a new conversation with selected passages from a proposal or review. The text is editable, and a link leads back to the original discussion. The project board tracks related tasks alongside the decisions behind them.
+[Collaboration](#multiple-ai-assistants) · [Handoffs](#task-handoffs) · [History](#conversation-history) · [Projects](#projects-and-tasks) · [Connections](#assistants-and-accounts) · [Files](#files-and-permissions) · [Usage](#usage-and-performance) · [Quick start](#quick-start) · [Guide in Chinese](docs/FewPeers-Quickstart.pdf)
 
-[Illustrated guide in Chinese (PDF)](docs/FewPeers-Quickstart.pdf) · [Privacy and data handling](PRIVACY.md)
+## Multiple AI assistants
 
-## Comparing proposals
+Several assistants can answer the same question **in parallel**. Each receives the same attachments and works independently. FewPeers displays their answers side by side and keeps each assistant’s history separate through follow-up questions.
 
-A community group has a budget of CN¥3,000 for a workshop for 30 people. In this example, Codex proposes a garden fair with a craft exchange for **CN¥2,500**. Antigravity proposes an indoor workshop at the library for **CN¥2,700**, including an instructor.
+An **independent review** checks one answer or compares several against the original question and materials. Reviews can be scheduled before sending the question or requested after the answers arrive. Each reviewer works without seeing other reviewers’ comments.
 
-![Side-by-side budgets from Codex and Antigravity for the same workshop](images/answers.png)
+*Screenshots show the Chinese interface with simulated projects, accounts, model labels, responses and usage data.*
 
-The garden proposal costs CN¥200 less and sets aside CN¥500 for bad weather, but it leaves the backup venue open. If the date is fixed, the library reduces the risk of postponement.
+![Answers from Codex and Antigravity side by side with an independent review from Pi below](images/answers.png)
 
-The handoff below combines the library venue with the craft exchange from the garden proposal. Codex receives this brief to draft a volunteer invitation. The project board tracks recruitment, venue confirmation and materials.
+## Task handoffs
 
-| Handoff for the invitation | Project board |
+An answer or review can become the starting point for a new task. The handoff editor controls which passages to include, which assistant takes over and what permissions it receives. **The new conversation links back to its source** without requiring the full transcript.
+
+A conversation can also branch from a specific reply, preserving the original thread while another approach is explored.
+
+![Handoff editor with the receiving assistant, permissions, selected text and next instruction](images/handoff.png)
+
+## Conversation history
+
+**⌘K** searches across projects, with filters for assistant platform and date. It searches titles and messages in FewPeers conversations and the session titles available from supported external clients.
+
+After a preview, a supported session can resume in read-only mode once the account and session state are verified. Selected passages can also be quoted in a new conversation.
+
+![A Codex session preview with text selected for a new conversation and an option to resume the original session](images/history.png)
+
+## Projects and tasks
+
+Projects keep conversations and tasks together with the folders they belong to. A project can have several workspaces, each linked to a local folder or an existing Git worktree. The sidebar groups conversations by project or workspace.
+
+Tasks appear in a list or on a board with four stages, **To do, In progress, Awaiting confirmation and Done**. A linked task opens the conversation where the work was discussed.
+
+![Project sidebar and four-column board with a link from an active task to its conversation](images/board.png)
+
+## Assistants and accounts
+
+Subscriptions and metered APIs can be used in the same workspace. Each assistant has its own set of enabled accounts and a default model. The model picker identifies the account and billing source.
+
+| Connection | Supported options |
 | --- | --- |
-| ![Selected plan and instructions for drafting the volunteer invitation](images/handoff.png) | ![Four workshop tasks grouped by status](images/board.png) |
+| Built-in assistant with an API key | DeepSeek, Zhipu GLM and Gemini |
+| Existing subscriptions | ChatGPT through a signed-in Codex client or Google through a signed-in Antigravity client |
+| External assistants | Codex, Antigravity, Cursor, Grok and Pi, each with its corresponding client installed |
 
-*The screenshots use simulated accounts, model labels, answers and usage data.*
+Available models and features depend on the client and account. A failed subscription request does not automatically switch to a paid API. Pi uses its own billing configuration.
 
-## Getting started
+![Assistant settings with two subscriptions, a metered API and a preferred connection](images/agents.png)
 
-**Current release** · Version 0.3.0 is a macOS source preview with a Chinese interface. Support for additional desktop platforms is planned.
+## Files and permissions
 
-After building the app as described below, select **体验协作示例** (Collaboration example) on the home screen. The offline example uses a different budget breakdown and includes two prepared proposals, a review and an editable handoff. It requires no account or model calls.
+Typing `@` in a conversation searches workspace files. Attachments can include PDFs, text and screenshots. With a direct API connection, the built-in assistant can search materials, use tools and prepare Markdown or plain-text documents for preview. Authorized changes can be saved to the workspace.
 
-| Task | Steps |
-| --- | --- |
-| Connect an assistant | Add a connection in **设置 → 账号** (Settings → Accounts), enable the account under **Agent**, then choose a model under **模型**. |
-| Compare answers | Start a conversation, choose the first assistant and select **加一位** (Add assistant) to add another. Submit the question and materials once. |
-| Request a review | Choose **加评审** (Add reviewer) before sending or **邀请评审** (Request review) after the answers arrive. Reviewers receive the question, materials and complete answers for that turn, including generated documents. |
-| Hand off work | Select **接着做** (Continue) under an answer or review. Edit the handoff, select the assistant and permissions, then choose **开始新对话** (Start new conversation). |
-| Track a task | Select **加入看板** (Add to board), enter a title and choose **创建任务** (Create task). The task links back to the conversation. |
+**Parallel answers and reviews are read-only.** Supported single-assistant tasks can write within the workspace under a selected approval policy. The smart approval setting allows new ordinary documents and asks for confirmation before overwriting existing files.
 
-**⌘K** searches local conversation titles and content across projects, plus conversation titles from supported clients. **用量** reports requests, tokens and estimated costs by project, workspace, account and model.
+![Read-only mode, three workspace write policies and full access in the permissions menu](images/permission.png)
 
-## Supported assistants
+## Usage and performance
 
-- **Built-in assistant.** FewPeers supports the DeepSeek, Zhipu GLM and Gemini APIs. It can also use supported subscriptions through a locally signed-in Codex or Antigravity client.
-- **External assistants.** Codex, Antigravity, Cursor, Grok and Pi require the corresponding client. Available models and features depend on the client and account.
+FewPeers counts **questions, answers, reviews and model requests** separately. A single question can trigger several requests. Filter activity in FewPeers by project, workspace, conversation, platform, account or model. Conversation details show token breakdowns, cache usage, time to first token and output speed.
 
-Each answer, review and handoff runs separately. Tool use can generate additional requests. Pi uses its own billing configuration. Provider bills determine actual charges.
+Provider-reported charges and estimates based on token prices appear separately. When pricing data is incomplete, FewPeers shows how many assistant runs the estimate covers. A single run may involve several model requests. Provider bills determine actual charges.
 
-**Data and permissions.** Parallel answers and reviews run with read-only permissions, which still allow data to be read and sent to the selected service or client. Check recipients, workspaces and permissions before sharing files. FewPeers stores conversations and images in a local database without additional application-level encryption. See [Privacy](PRIVACY.md).
+![Usage dashboard with request counts, token breakdown, cost coverage, timing and per-conversation details](images/usage.png)
+
+## Quick start
+
+Version **0.3.0** is a macOS source preview with a Chinese interface. Support for additional desktop platforms is planned.
+
+1. Build and launch the app using the instructions below. **体验协作示例** opens an offline walkthrough with prepared answers, a review and an editable handoff. It requires no account.
+2. Add a connection under **设置 → 账号** (Settings → Accounts), enable the account under **Agent**, then set a default model under **模型**.
+3. Start a conversation and select a project and workspace. A new conversation starts with one assistant. **加一位** adds another assistant and **加评审** schedules a review.
+4. After the answers arrive, **邀请评审** requests a review. **接着做** opens the handoff editor, and **加入看板** creates a task after confirmation.
+
+The [illustrated guide in Chinese (PDF)](docs/FewPeers-Quickstart.pdf) covers the controls. **Read-only access still allows data to be read and sent.** Reviewers receive the question, materials and complete candidate answers for that turn, including generated documents. Check recipients and workspace permissions before sharing files. FewPeers stores conversations and images in a local database without additional application-level encryption. See [Privacy](PRIVACY.md).
 
 ## Building on macOS
 
