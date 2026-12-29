@@ -1,0 +1,3 @@
+/* Electron uses native window hit-testing. Controls stay clickable over the title bar. */
+.top-bar,.sidebar-window,.window-row { -webkit-app-region:drag; }
+.top-bar :is(button,input,select,summary,a,[role="button"]),.sidebar button { -webkit-app-region:no-drag; }

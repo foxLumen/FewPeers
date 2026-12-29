@@ -1,0 +1,26 @@
+{
+  "name": "fewpeers-desktop",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && tsc -p electron",
+    "build": "node scripts/ui.mjs && node scripts/electron.mjs",
+    "test": "playwright test --config tests/playwright.config.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.8.2",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

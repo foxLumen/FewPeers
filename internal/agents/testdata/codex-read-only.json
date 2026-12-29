@@ -1,0 +1,7 @@
+{
+  "receipt": { "inputTokens": 100, "outputTokens": 10, "cachedInputTokens": 30 },
+  "expected": {
+    "inputTokens": 100, "outputTokens": 10,
+    "metrics": { "inputKnown": true, "outputKnown": true, "requests": 1, "pairedInput": 100, "pairedRead": 30, "cacheRead": 30, "unsplitWithRead": 70 }
+  }
+}

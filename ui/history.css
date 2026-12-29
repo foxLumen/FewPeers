@@ -1,0 +1,48 @@
+.search-filters {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 8px;
+}
+.search-filters select, .search-dates input { min-width: 0; font-size: 13px; }
+.search-info, .search-dates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.search-info { min-height: 28px; }
+.search-errors { max-height: 18vh; overflow: auto; padding: 4px 0; font-size: 12px; color: var(--sub); }
+.search-errors p { margin-top: 5px; overflow-wrap: anywhere; }
+.search-hits { margin: 8px -6px 0; overflow-y: auto; max-height: min(48vh, 440px); }
+.search-hits .grow { min-width: 0; text-align: left; }
+.search-hits .ellipsis { display: block; }
+.search-hits time { flex: none; font-size: 12px; color: var(--muted); font-weight: 400; }
+.search-hits .text-button { flex: none; font-size: 12px; }
+.search-dialog h3 { overflow-wrap: anywhere; }
+.search-dialog .native-preview {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  margin-top: 0;
+  max-height: min(44vh, 410px);
+  overflow-y: auto;
+}
+.native-preview .history-transcript {
+  margin-bottom: 0;
+  gap: 16px;
+}
+.native-preview .history-transcript .micro {
+  margin: 0;
+}
+.native-preview .bubble,
+.native-preview .markdown {
+  font-size: 14px;
+}
+.search-dialog .actions {
+  flex-wrap: wrap;
+}
+.search-dialog .actions button:first-child {
+  margin-right: auto;
+}

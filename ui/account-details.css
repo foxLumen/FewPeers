@@ -1,0 +1,13 @@
+.usage-quota { font-size:12px; color:var(--sub); overflow-wrap:anywhere; }
+.usage-quota .row { flex-wrap:wrap; gap:3px 9px; }
+.usage-quota .row .grow { color:var(--ink); min-width:min(145px,100%); }
+.usage-quota p { margin-top:4px; color:var(--quiet); }
+.usage-balance { display:inline-block; margin:4px 16px 0 0; color:var(--ink); font-weight:550; }
+.usage-limit { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; margin-top:6px; }
+.usage-limit span:first-child { flex:1; min-width:72px; }
+.usage-limit meter { width:20%; height:13px; }
+.usage-limit meter::-webkit-meter-bar { background:var(--soft); border:none; }
+.usage-limit meter::-webkit-meter-optimum-value { background:#4a9b80; }
+.fp-account-details { margin-top:3px; font-variant-numeric:tabular-nums; }
+.fp-account-details .usage-limit { margin-top:2px; }
+.fp-account-details time { color:var(--quiet); }

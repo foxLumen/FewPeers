@@ -1,0 +1,184 @@
+.participants {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.member-block {
+  min-width: 0;
+}
+.participant {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 31px;
+}
+.participant button,
+.permission-pick {
+  font-size: 12.5px;
+  line-height: 1.3;
+  min-height: 29px;
+  gap: 5px;
+  padding: 5px 7px;
+  border-radius: 7px;
+}
+.participant .platform-pick {
+  background: var(--soft);
+  font-weight: 540;
+}
+.participant button:not(:disabled):hover {
+  background: var(--hover);
+}
+.participant .model-pick {
+  font-weight: 510;
+  max-width: min(250px, 39%);
+  flex-shrink: 1;
+}
+/* Pi can have the same model on multiple providers. Leave space for the
+   provider suffix even inside the composer's narrow container. */
+.member-block .participant .model-pick.with-provider {
+  max-width: min(295px, 65%);
+}
+.participant .model-pick:disabled {
+  opacity: 0.75;
+}
+.participant .effort-pick {
+  color: #485952;
+}
+.participant .fast-pick,
+.participant .billing-pick {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 450;
+}
+.participant .billing-pick {
+  max-width: 170px;
+}
+.participant .billing-pick.by-api {
+  color: #885128;
+  background: #fff6ef;
+}
+.participant .fast-pick[aria-pressed="true"] {
+  color: #895819;
+  background: #fff1d9;
+}
+.member-index {
+  margin: 0 4px;
+  width: 19px;
+  height: 19px;
+  display: inline-grid;
+  place-items: center;
+  background: #eaf2ee;
+  color: #346653;
+  font-size: 11px;
+  font-weight: 580;
+  border-radius: 5px;
+}
+.member-index.judging {
+  width: auto;
+  min-width: 38px;
+  background: #f3effc;
+  color: #7858a7;
+  font-weight: 500;
+  padding: 0 4px;
+  font-size: 11px;
+}
+.participant .drop-member {
+  width: 23px;
+  min-height: 23px;
+  height: 23px;
+  padding: 4px;
+}
+.participant .drop-member svg {
+  width: 14px;
+  height: 14px;
+}
+.member-note,
+.member-alert {
+  color: #8c5024;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px;
+}
+.member-note {
+  color: var(--muted);
+}
+.member-note span,
+.member-alert span {
+  flex: 1;
+  min-width: 180px;
+}
+.member-note button,
+.member-alert button {
+  font-size: 12px;
+  text-decoration: underline;
+}
+.permission-pick {
+  color: var(--accent-deep);
+  font-size: 12px;
+  background: var(--soft);
+}
+.permission-pick.full {
+  background: #fff2eb;
+  color: #964d23;
+}
+.permission-pick.limited {
+  display: inline-flex;
+  align-items: center;
+}
+.fp-switch {
+  height: 22px;
+  width: 37px;
+  background: #becac5;
+  border-radius: 14px;
+  display: inline-flex;
+  padding: 3px;
+  justify-content: flex-start;
+  transition: background 0.15s ease;
+}
+.fp-switch span {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px #0002;
+  background: #fff;
+  transition: transform 0.15s ease;
+  display: grid;
+  place-content: center;
+  color: var(--accent);
+}
+.fp-switch[aria-checked="true"] {
+  background: var(--accent);
+}
+.fp-switch[aria-checked="true"] span {
+  transform: translateX(15px);
+}
+@media (max-width: 1070px) {
+  .participant {
+    gap: 2px;
+  }
+  .participant button {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .participant .billing-pick {
+    max-width: 130px;
+  }
+  .participant .model-pick {
+    max-width: 170px;
+  }
+}
+@media (max-width: 960px) {
+  .participant .model-pick {
+    max-width: 150px;
+  }
+  .participant .billing-pick {
+    max-width: 112px;
+  }
+}
