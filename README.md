@@ -1,67 +1,69 @@
 # FewPeers
 
-[简体中文](README.zh-CN.md) · [Illustrated guide in Chinese (PDF)](docs/FewPeers-Quickstart.pdf) · [Privacy](PRIVACY.md)
+**English** · [简体中文](README.zh-CN.md)
 
-**Get independent ideas from several AI assistants without explaining the project over and over.**
+FewPeers is a **personal AI workspace for Mac**. Assistants such as Codex, Antigravity and Cursor can take on different roles in the same project, from research and drafting to independent review and execution.
 
-FewPeers is a personal AI workspace for Mac. When you’re planning an event, researching a topic or weighing a technical decision on your own, it helps to have a second opinion. Give your assistants the same brief, compare their proposals and turn the ideas you choose into the next draft.
+Several assistants can work from the same brief and source material in parallel. FewPeers displays their proposals side by side and keeps follow-up discussions separate. A reviewer can check a single draft against the sources or compare the assumptions behind competing proposals.
 
-- **See what each assistant noticed.** They answer independently, without seeing each other’s replies. Compare the results side by side to spot different assumptions and overlooked options.
-- **Check what matters to you.** Ask another assistant to test the proposals against your original materials and your own criteria. You can also get a critique of a single draft.
-- **Pick up where you left off.** Edit the parts you want to keep and pass them to the next assistant. Link the task to its conversation so you can find the reasoning behind a decision days later.
+A handoff starts a new conversation with selected passages from a proposal or review. The text is editable, and a link leads back to the original discussion. The project board tracks related tasks alongside the decisions behind them.
 
-You can use supported subscriptions, local clients or APIs. You decide which ideas to take forward.
+[Illustrated guide in Chinese (PDF)](docs/FewPeers-Quickstart.pdf) · [Privacy and data handling](PRIVACY.md)
 
-![Two independent proposals for a community workshop, with their budgets side by side](images/answers.png)
+## Comparing proposals
 
-*The screenshots use simulated accounts, model labels, replies and usage data.*
+A community group has a budget of CN¥3,000 for a workshop for 30 people. In this example, Codex proposes a garden fair with a craft exchange for **CN¥2,500**. Antigravity proposes an indoor workshop at the library for **CN¥2,700**, including an instructor.
 
-## Is a rainproof venue worth another ¥200?
+![Side-by-side budgets from Codex and Antigravity for the same workshop](images/answers.png)
 
-You have ¥3,000 for a weekend workshop for 30 people. In the screenshot, a garden fair costs ¥2,500, leaving ¥500 in reserve. A workshop at the library costs ¥2,700, includes an instructor and can go ahead in the rain.
+The garden proposal costs CN¥200 less and sets aside CN¥500 for bad weather, but it leaves the backup venue open. If the date is fixed, the library reduces the risk of postponement.
 
-The garden looks like the better deal. Ask a reviewer whether ¥500 would cover a last-minute change of venue, and you have a specific question for the venue manager. If keeping the date matters most, you could choose the library, borrow the craft swap from the garden plan and have another assistant draft a volunteer invitation around that decision.
+The handoff below combines the library venue with the craft exchange from the garden proposal. Codex receives this brief to draft a volunteer invitation. The project board tracks recruitment, venue confirmation and materials.
 
-## Try it with a sample, then bring your own question
-
-**Version 0.3.0 is a source preview with a Chinese interface, tested on Apple silicon.** Build the app on your Mac using the instructions below. On first launch, choose **体验协作示例**. The example contains two prepared answers and a review. Its budget figures differ from the screenshot above. It requires no account or model calls. Choose **加入看板**, then **创建任务** to save the sample task locally.
-
-Once you’ve connected your assistants, try the same process with your own materials.
-
-1. **Compare options.** Choose one assistant, then **加一位** to add another. Send your question and materials once. Each assistant follows its own thread when you ask a follow-up.
-2. **Check the details.** Choose **邀请评审** and specify what to check. Reviewers receive the original question, materials and full candidate answers, including generated documents.
-3. **Build on a decision.** Choose **接着做** under an answer or review. Edit the handoff, add the next instruction and start a new conversation.
-4. **Follow up.** Choose **加入看板**, enter a task title and select **创建任务** to link the task to the conversation. Press **⌘K** to find the conversation again.
-
-| Edit the handoff | Track the work |
+| Handoff for the invitation | Project board |
 | --- | --- |
-| ![Handoff editor with the next instruction](images/handoff.png) | ![A project board with four tasks](images/board.png) |
+| ![Selected plan and instructions for drafting the volunteer invitation](images/handoff.png) | ![Four workshop tasks grouped by status](images/board.png) |
 
-## Connect an assistant
+*The screenshots use simulated accounts, model labels, answers and usage data.*
 
-Open **设置 → 账号** to add a connection, enable it under **Agent**, then choose a model under **模型**.
+## Getting started
 
-- FewPeers can call DeepSeek, Zhipu GLM or Gemini APIs with your key. It can also use a supported subscription through a locally signed-in Codex or Antigravity client.
-- External assistants include Codex, Antigravity, Cursor, Grok and Pi. You need the corresponding client. Available models and capabilities depend on the client and account.
-- Each live answer, review and handoff runs separately. Tools can add requests. Pi uses its own billing configuration. Check your provider’s bill for actual charges.
+Version **0.3.0** is a source preview with a Chinese interface. After building the app as described below, select **体验协作示例** (Collaboration example) on the home screen. The offline example uses a different budget breakdown and includes two prepared proposals, a review and an editable handoff. It requires no account or model calls.
 
-**Before sharing files**, check each recipient, workspace and permission. Parallel answers and reviews run read-only, which can still allow reading and transmitting data. FewPeers stores conversations and images locally without additional database encryption. See [what leaves your Mac](PRIVACY.md).
+| Task | Steps |
+| --- | --- |
+| Connect an assistant | Add a connection in **设置 → 账号** (Settings → Accounts), enable the account under **Agent**, then choose a model under **模型**. |
+| Compare answers | Start a conversation, choose the first assistant and select **加一位** (Add assistant) to add another. Submit the question and materials once. |
+| Request a review | Choose **加评审** (Add reviewer) before sending or **邀请评审** (Request review) after the answers arrive. Reviewers receive the question, materials and complete answers for that turn, including generated documents. |
+| Hand off work | Select **接着做** (Continue) under an answer or review. Edit the handoff, select the assistant and permissions, then choose **开始新对话** (Start new conversation). |
+| Track a task | Select **加入看板** (Add to board), enter a title and choose **创建任务** (Create task). The task links back to the conversation. |
 
-## Build on macOS
+**⌘K** searches local conversation titles and content across projects, plus conversation titles from supported clients. **用量** reports requests, tokens and estimated costs by project, workspace, account and model.
 
-Install Xcode Command Line Tools, Go 1.25 or later, Node.js 22.18 or later and npm. The first build downloads dependencies and Electron. Run these commands in the source directory.
+## Supported assistants
+
+- **Built-in assistant.** FewPeers supports the DeepSeek, Zhipu GLM and Gemini APIs. It can also use supported subscriptions through a locally signed-in Codex or Antigravity client.
+- **External assistants.** Codex, Antigravity, Cursor, Grok and Pi require the corresponding client. Available models and features depend on the client and account.
+
+Each answer, review and handoff runs separately. Tool use can generate additional requests. Pi uses its own billing configuration. Provider bills determine actual charges.
+
+**Data and permissions.** Parallel answers and reviews run with read-only permissions, which still allow data to be read and sent to the selected service or client. Check recipients, workspaces and permissions before sharing files. FewPeers stores conversations and images in a local database without additional application-level encryption. See [Privacy](PRIVACY.md).
+
+## Building on macOS
+
+The app targets macOS 13.3 or later and has been tested on Apple silicon. Building requires Xcode Command Line Tools, Go 1.25 or later, Node.js 22.18 or later and npm. Run the following commands in the source directory.
 
 ```sh
 make app
 open build/FewPeers.app
 ```
 
-The app targets macOS 13.3 or later and builds for the current Mac. The local build uses an ad hoc signature and has no Apple notarization. This preview ships as source only.
+The first build downloads dependencies and Electron. The build targets the current Mac’s architecture and uses an ad hoc signature without Apple notarization.
 
-## Follow a question through the code
+## Source overview
 
-1. **How do the answers stay independent?** The [composer](ui/composer.tsx) collects the question and participants. The [workbench service](internal/workbench/service.go) schedules a job for each assistant. In [the request builder](internal/workbench/context.go), `buildRequest` assembles each assistant’s own conversation history.
-2. **What does a reviewer see?** Follow `prepareReviews` in the [review scheduler](internal/workbench/review.go) to [`buildReview`](internal/workbench/context.go) to see how the question, materials and complete answers form a separate request.
-3. **What carries over to a new conversation?** [`TransferDialog`](ui/collaboration.tsx) lets you preview and edit the handoff. The [handoff tests](tests/chat-view.mjs) show how passing a selected exchange differs from including the full conversation.
+- **Independent conversations.** The [composer](ui/composer.tsx) collects the question and participants. The [workbench service](internal/workbench/service.go) schedules individual jobs. In the [request builder](internal/workbench/context.go), `buildRequest` assembles each assistant’s own conversation history.
+- **Review requests.** In the [review scheduler](internal/workbench/review.go), `prepareReviews` checks the candidate answers and reviewers. [`buildReview`](internal/workbench/context.go) combines the question, materials and complete answers in a separate request.
+- **Handoff scope.** [`TransferDialog`](ui/collaboration.tsx) handles previews and edits. The [handoff tests](tests/chat-view.mjs) cover selected exchanges and full conversations.
 
-Run `make test` from a graphical Mac session with Python 3 and Google Chrome. To use Playwright Chromium instead, run `make ui` and `npx playwright install chromium` first. For Go tests and static checks alone, use `make core-test`.
+Run `make test` from a graphical macOS session with Python 3 and Google Chrome. For Playwright Chromium, run `make ui` and `npx playwright install chromium` first. Run `make core-test` for Go tests and static checks alone.
